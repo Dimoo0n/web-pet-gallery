@@ -1,9 +1,9 @@
 import PetList from "./PetGallery.jsx";
 
-export default function Main() {
+export default function Main({ pets }) {
     return (
         <main className="main">
-                <PetList />
+                <PetList pets={pets}/>
         </main>
     );
 }
