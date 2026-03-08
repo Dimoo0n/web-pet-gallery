@@ -1,4 +1,4 @@
-export default function PetCard({ pet, onToggleLike }) {
+export default function PetCard({ pet }) {
     return (
         <li className="pet-card">
             <div className="pet-card__media">
@@ -15,7 +15,6 @@ export default function PetCard({ pet, onToggleLike }) {
                     className={`pet-card__like ${pet.liked ? 'is-liked' : ''}`}
                     type="button"
                     aria-pressed={pet.liked}
-                    onClick={() => onToggleLike(pet.id)}
                 >
                     {pet.liked ? 'Liked' : 'Like'}
                 </button>

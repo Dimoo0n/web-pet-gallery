@@ -1,5 +1,3 @@
-import PetData from '../data/pet.js';
-
 export default function Header() {
     return (
         <header className="header">
@@ -8,7 +6,7 @@ export default function Header() {
                 <h1 className="header__title">Колекція домашніх улюбленців</h1>
             </div>
             <div className="header__badge" aria-hidden="true">
-                {PetData.length} улюбленців
+                7 улюбленців
             </div>
         </header>
     );
