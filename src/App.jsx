@@ -8,9 +8,10 @@ import parrotPhoto from "./assets/parrot.svg";
 import rabbitPhoto from "./assets/rabbit.svg";
 import turtlePhoto from "./assets/turtle.svg";
 import hamsterPhoto from "./assets/hamster.svg";
+import {useState} from "react";
 
 export default function App() {
-    const pets = [
+    const [pets, setPets] = useState([
         {
             id: 1,
             name: 'Мурчик',
@@ -59,12 +60,14 @@ export default function App() {
             photo: hamsterPhoto,
             liked: false,
         },
-    ];
+    ]);
+
+    const likedCount = pets.filter((pet) => pet).length;
 
     return (
         <div className="app">
-            <Header />
-            <Main pets={pets}/>
+            <Header likedCount={likedCount}/>
+            <Main pets={pets} setPets={setPets} />
             <Footer />
         </div>
     );

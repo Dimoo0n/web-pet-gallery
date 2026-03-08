@@ -1,4 +1,12 @@
-export default function PetCard({ pet }) {
+export default function PetCard({ pet, setPets}) {
+    const handleToggleLike = (petId) => {
+        setPets((prevPets) =>
+            prevPets.map((pet) =>
+                pet.id === petId ? { ...pet, liked: !pet.liked } : pet
+            )
+        );
+    };
+
     return (
         <li className="pet-card">
             <div className="pet-card__media">
@@ -15,6 +23,7 @@ export default function PetCard({ pet }) {
                     className={`pet-card__like ${pet.liked ? 'is-liked' : ''}`}
                     type="button"
                     aria-pressed={pet.liked}
+                    onClick={() => handleToggleLike(pet.id)}
                 >
                     {pet.liked ? 'Liked' : 'Like'}
                 </button>

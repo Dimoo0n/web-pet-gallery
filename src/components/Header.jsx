@@ -1,4 +1,4 @@
-export default function Header() {
+export default function Header({likedCount}) {
     return (
         <header className="header">
             <div>
@@ -6,7 +6,7 @@ export default function Header() {
                 <h1 className="header__title">Колекція домашніх улюбленців</h1>
             </div>
             <div className="header__badge" aria-hidden="true">
-                7 улюбленців
+                {likedCount} улюбленців
             </div>
         </header>
     );
