@@ -62,12 +62,14 @@ export default function App() {
         },
     ]);
 
+    const [filterMode, setFilterMode] = useState('all');
+
     const likedCount = pets.filter((pet) => pet).length;
 
     return (
         <div className="app">
             <Header likedCount={likedCount}/>
-            <Main pets={pets} setPets={setPets} />
+            <Main pets={pets} setPets={setPets} filterMode={filterMode} setFilterMode={setFilterMode} />
             <Footer />
         </div>
     );
