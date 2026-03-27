@@ -86,6 +86,48 @@
   margin-bottom: 24px;
 }
 
+.pet-form {
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: #fff7ed;
+  margin-bottom: 24px;
+}
+
+.pet-form__field {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.pet-form input {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: #fff;
+  font-size: 14px;
+}
+
+.pet-form__submit {
+  justify-self: start;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--accent-strong);
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pet-form__submit:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 18px rgba(249, 115, 22, 0.25);
+}
+
 .filters__field {
   display: grid;
   gap: 8px;

@@ -66,10 +66,34 @@ export default function App() {
 
     const likedCount = pets.filter((pet) => pet).length;
 
+    const addPet = (newPet) => {
+        setPets((prevPets) => {
+            const nextId = prevPets.length
+                ? Math.max(...prevPets.map((pet) => pet.id)) + 1
+                : 1;
+
+            return [
+                ...prevPets,
+                {
+                    id: nextId,
+                    name: newPet.name,
+                    age: typeof newPet.age === 'number' ? newPet.age : null,
+                    species: 'Невідомий вид',
+                    photo: catPhoto,
+                    liked: false,
+                },
+            ];
+        });
+    };
+
     return (
         <div className="app">
             <Header likedCount={likedCount}/>
-            <Main pets={pets} setPets={setPets} filterMode={filterMode} setFilterMode={setFilterMode} />
+            <Main pets={pets}
+                  setPets={setPets}
+                  filterMode={filterMode}
+                  setFilterMode={setFilterMode}
+                  addPet={addPet} />
             <Footer />
         </div>
     );
