@@ -8,61 +8,69 @@ import parrotPhoto from "./assets/parrot.svg";
 import rabbitPhoto from "./assets/rabbit.svg";
 import turtlePhoto from "./assets/turtle.svg";
 import hamsterPhoto from "./assets/hamster.svg";
-import {useState} from "react";
+import {useState, useEffect} from "react";
 
 export default function App() {
-    const [pets, setPets] = useState([
-        {
-            id: 1,
-            name: 'Мурчик',
-            species: 'Кіт',
-            age: 3,
-            photo: catPhoto,
-            liked: false,
-        },
-        {
-            id: 2,
-            name: 'Боня',
-            species: 'Собака',
-            age: 5,
-            photo: dogPhoto,
-            liked: true,
-        },
-        {
-            id: 3,
-            name: 'Рікі',
-            species: 'Папуга',
-            age: 2,
-            photo: parrotPhoto,
-            liked: false,
-        },
-        {
-            id: 4,
-            name: 'Луна',
-            species: 'Кролик',
-            age: 1,
-            photo: rabbitPhoto,
-            liked: false,
-        },
-        {
-            id: 5,
-            name: 'Шеллі',
-            species: 'Черепаха',
-            age: 7,
-            photo: turtlePhoto,
-            liked: true,
-        },
-        {
-            id: 6,
-            name: 'Чип',
-            species: 'Хомʼяк',
-            age: 1,
-            photo: hamsterPhoto,
-            liked: false,
-        },
-    ]);
+    const [pets, setPets] = useState(() => {
+        const stored = localStorage.getItem('app-data');
+        return stored ? JSON.parse(stored) :
+        [
+            {
+                id: 1,
+                name: 'Мурчик',
+                species: 'Кіт',
+                age: 3,
+                photo: catPhoto,
+                liked: false,
+            },
+            {
+                id: 2,
+                name: 'Боня',
+                species: 'Собака',
+                age: 5,
+                photo: dogPhoto,
+                liked: true,
+            },
+            {
+                id: 3,
+                name: 'Рікі',
+                species: 'Папуга',
+                age: 2,
+                photo: parrotPhoto,
+                liked: false,
+            },
+            {
+                id: 4,
+                name: 'Луна',
+                species: 'Кролик',
+                age: 1,
+                photo: rabbitPhoto,
+                liked: false,
+            },
+            {
+                id: 5,
+                name: 'Шеллі',
+                species: 'Черепаха',
+                age: 7,
+                photo: turtlePhoto,
+                liked: true,
+            },
+            {
+                id: 6,
+                name: 'Чип',
+                species: 'Хомʼяк',
+                age: 1,
+                photo: hamsterPhoto,
+                liked: false,
+            },
+        ]
+    });
 
     const [filterMode, setFilterMode] = useState('all');
+
+    useEffect(() => {
+        localStorage.setItem('app-data', JSON.stringify(pets));
+    }, [pets]);
 
     const likedCount = pets.filter((pet) => pet).length;
 
